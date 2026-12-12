@@ -11,13 +11,19 @@ uv sync --locked
 
 ## Tmux command (aliased)
 
+### create session tmux (automatically called when executing nix develop)
+
+```
+tmuxa
+```
+
 ### Attach/reattach tmux
 
 ```
 tmuxa
 ```
 
-### Kill tmux
+### Kill tmux (automatically called when exiting nix develop shell)
 
 ```
 tmuxk
