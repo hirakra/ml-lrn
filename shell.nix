@@ -18,13 +18,15 @@ pkgs.mkShell {
 		tmuxns() {
 			if ! tmux has-session -t "$PROJECT_NAME" 2>/dev/null ; then
 				tmux new-session -ds "$PROJECT_NAME" -n main 
+				tmux new-window -t "$PROJECT_NAME" -n editor 
 				tmux new-window -t "$PROJECT_NAME" -n background 
 				#tmux send-keys -t "$PROJECT_NAME:main.0" "export PS1=''${PS1}; clear " C-m # FIX LATER
-				tmux split-window -ht "$PROJECT_NAME:background"
-				tmux set-window-option -t "$PROJECT_NAME:background" synchronize-panes on
+                #tmux split-window -ht "$PROJECT_NAME:background"
+                #tmux set-window-option -t "$PROJECT_NAME:background" synchronize-panes on
 				#tmux send-keys -t "$PROJECT_NAME:background.0" "export PS1=''${PS1}; clear" C-m # FIX LATER
-				tmux set-window-option -t "$PROJECT_NAME:background" synchronize-panes off
-				tmux send-keys -t "$PROJECT_NAME:background.1" "uv run jupyter-notebook --no-browser" C-m
+                #tmux set-window-option -t "$PROJECT_NAME:background" synchronize-panes off
+				tmux send-keys -t "$PROJECT_NAME:background" "uv run jupyter-notebook --no-browser" C-m
+				tmux send-keys -t "$PROJECT_NAME:editor" "nvim" C-m
 			fi
 			tmux display-message -t "$PROJECT_NAME" -d 2500 "$wlcmmsg"
 			tmux attach-session -t "$PROJECT_NAME:main" 
