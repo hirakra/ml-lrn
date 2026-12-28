@@ -203,3 +203,8 @@ pyrightconfig.json
 
 # User-defined gitignore
 data/
+.kaggle/
+kaggle/*
+!kaggle/kernel/
+kaggle/dataset/*
+!kaggle/dataset/dataset-metadata.json
