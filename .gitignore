@@ -206,5 +206,6 @@ data/
 .kaggle/
 kaggle/*
 !kaggle/kernel/
+!kaggle/dataset/
 kaggle/dataset/*
 !kaggle/dataset/dataset-metadata.json
