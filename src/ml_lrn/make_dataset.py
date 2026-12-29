@@ -1,13 +1,22 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 from ml_lrn import config 
 
-def load_dataset() -> pd.DataFrame:
+def load_dataset(file_name: str) -> pd.DataFrame:
     #iris_df = pd.read_csv('hf://datasets/scikit-learn/iris/Iris.csv')
-    iris_df = pd.read_csv(config.DATA_DIR / 'raw/02_iris_classification_data.csv')
+    df = pd.read_csv(config.DATA_DIR / 'raw' / file_name)
 
-    return iris_df
+    return df
 
-def overview_dataset(df: pd.DataFrame) -> None:
+def overview_dataset(df: pd.DataFrame, feature_target: str) -> None:
+    plt.figure(figsize=(10, 6))
+    for column in df.drop(feature_target, axis=1).columns:
+        plt.scatter(df[column], df[feature_target], label=column)
+    plt.xlabel('Feature List: ' + str(df.drop(feature_target, axis=1).columns))
+    plt.ylabel('Feature Target: ' + feature_target)
+    plt.title('Iris Dataset Overview')
+    plt.legend()
+    plt.show()
     print('\nDataset info: ')
     df.info()           
     print('\nDataset head: ')
